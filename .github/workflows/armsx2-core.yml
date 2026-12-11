@@ -13,6 +13,7 @@ on:
       - "scripts/install_clayko_splash.py"
       - "scripts/install_clayko_drawer.py"
       - "scripts/install_clayko_cinematic_finish.py"
+      - "scripts/install_clayko_ps4_dashboard.py"
       - "scripts/preflight_clayko.py"
 
 permissions:
@@ -97,6 +98,9 @@ jobs:
 
       - name: Apply CLAYKO cinematic finish and preserve original intro audio
         run: python3 scripts/install_clayko_cinematic_finish.py
+
+      - name: Install PS4-style CLAYKO Dynamic Menu dashboard
+        run: python3 scripts/install_clayko_ps4_dashboard.py
 
       - name: Run CLAYKO static preflight checks
         run: python3 scripts/preflight_clayko.py
