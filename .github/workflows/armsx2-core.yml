@@ -10,6 +10,7 @@ on:
       - "scripts/patch_clayko_ui.py"
       - "scripts/fix_gradle_toolchain_plugin.py"
       - "scripts/install_clayko_launcher_icon.py"
+      - "scripts/install_clayko_splash.py"
 
 permissions:
   contents: read
@@ -84,6 +85,9 @@ jobs:
 
       - name: Install premium CLAYKO launcher icon
         run: python3 scripts/install_clayko_launcher_icon.py
+
+      - name: Install CLAYKO cinematic splash and original audio
+        run: python3 scripts/install_clayko_splash.py
 
       - name: Build ARM64 emulator APK with CLAYKO package identity
         working-directory: upstream/ARMSX2/platforms/android
