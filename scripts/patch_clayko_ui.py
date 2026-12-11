@@ -212,8 +212,8 @@ patch(
 )
 
 
-// CLAYKO STATION home-library animation: replace the stock blue XMB wave with a
-// restrained deep-pink gradient and a soft rose ribbon. Geometry, timing and input stay intact.
+# CLAYKO STATION home-library animation: replace the stock blue XMB wave with a
+# restrained deep-pink gradient and a soft rose ribbon. Geometry, timing and input stay intact.
 patch(
     "ui/home/XmbGlView.kt",
     """        private val BG_TOP = floatArrayOf(0.02f, 0.07f, 0.20f)
