@@ -421,4 +421,301 @@ patch(
     "add CLAYKO branded cold-start intro overlay",
 )
 
-print("CLAYKO full brand redesign patch applied successfully.")
+# ---------------------------------------------------------------------------
+# CLAYKO STATION frontend redesign: premium library hero, framed game cards,
+# and a persistent four-destination navigation rail. Emulator/core/input code
+# remains untouched.
+# ---------------------------------------------------------------------------
+patch(
+    "ui/home/HomeScreen.kt",
+    """                if (state.initialized && showSearch && !toolbarBottom) {
+                    item(span = { GridItemSpan(maxLineSpan) }) { librarySearch(Modifier.fillMaxWidth()) }
+                }""",
+    """                item(span = { GridItemSpan(maxLineSpan) }, key = "clayko-station-hero") {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 5.dp),
+                        shape = RoundedCornerShape(26.dp),
+                        color = Color(0xE6101728),
+                        border = BorderStroke(1.dp, Color(0xFFFF4FA3).copy(alpha = 0.48f)),
+                        tonalElevation = 3.dp,
+                        shadowElevation = 10.dp,
+                    ) {
+                        Box(
+                            Modifier
+                                .background(
+                                    Brush.linearGradient(
+                                        listOf(
+                                            Color(0xFF35132F),
+                                            Color(0xFF171B36),
+                                            Color(0xFF102A43),
+                                        ),
+                                    ),
+                                )
+                                .padding(horizontal = 19.dp, vertical = 17.dp),
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    ArmsLogo(iconSize = 43.dp)
+                                    Spacer(Modifier.height(13.dp))
+                                    Text(
+                                        "YOUR PLAYSTATION LIBRARY",
+                                        color = Color(0xFF9CCFFF),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 1.8.sp,
+                                    )
+                                    Spacer(Modifier.height(4.dp))
+                                    Text(
+                                        "عالم ألعابك يبدأ من هنا",
+                                        color = Color.White,
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.ExtraBold,
+                                    )
+                                    Spacer(Modifier.height(9.dp))
+                                    Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                                        StatusChip("\${state.allGames.size} GAMES", Color(0xFFFF79B8))
+                                        StatusChip("PS2 • ARM64", Color(0xFF79C7FF))
+                                    }
+                                }
+                                Surface(
+                                    onClick = onOpenMenu,
+                                    shape = RoundedCornerShape(18.dp),
+                                    color = Color.White.copy(alpha = 0.08f),
+                                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)),
+                                ) {
+                                    Column(
+                                        Modifier.padding(horizontal = 13.dp, vertical = 12.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                    ) {
+                                        Text("☰", color = Color.White, fontSize = 23.sp)
+                                        Text("القائمة", color = Color.White.copy(alpha = 0.82f), style = MaterialTheme.typography.labelSmall)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (state.initialized && showSearch && !toolbarBottom) {
+                    item(span = { GridItemSpan(maxLineSpan) }) { librarySearch(Modifier.fillMaxWidth()) }
+                }""",
+    "add CLAYKO premium hero banner to the library",
+)
+
+patch(
+    "ui/home/HomeScreen.kt",
+    """            if (toolbarBottom) {
+                Column(
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .padding(
+                            start = 8.dp + cutout.calculateStartPadding(ld),
+                            end = 8.dp + cutout.calculateEndPadding(ld),
+                            bottom = BottomBarLift,
+                        ),""",
+    """            if (toolbarBottom) {
+                Column(
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .padding(
+                            start = 8.dp + cutout.calculateStartPadding(ld),
+                            end = 8.dp + cutout.calculateEndPadding(ld),
+                            bottom = BottomBarLift + 86.dp,
+                        ),""",
+    "raise the legacy pinned library toolbar above CLAYKO navigation",
+)
+
+patch(
+    "ui/home/HomeScreen.kt",
+    """                    bottom = if (toolbarBottom) {
+                        navBarBottom + 72.dp + BottomBarLift + if (searchPinned) 64.dp else 0.dp
+                    } else 16.dp,""",
+    """                    bottom = if (toolbarBottom) {
+                        navBarBottom + 158.dp + BottomBarLift + if (searchPinned) 64.dp else 0.dp
+                    } else 112.dp,""",
+    "reserve space for the new floating navigation bar",
+)
+
+patch(
+    "ui/home/HomeScreen.kt",
+    """    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .combinedClickable(onClick = { onSelect(); onLaunch() }, onLongClick = onDetails),
+    ) {
+        GameCover(
+            game,
+            Modifier
+                .fillMaxWidth()
+                .aspectRatio(coverAspectRatio())
+                .coverFrame(selected, 2.dp, MaterialTheme.colorScheme.primary, memcard = showsMemcardCover(game)),
+        )
+        if (coverNames()) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                game.displayTitle(EnglishTitles.enabled.value),
+                style = MaterialTheme.typography.labelSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 2.dp),
+            )
+        }
+    }""",
+    """    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .combinedClickable(onClick = { onSelect(); onLaunch() }, onLongClick = onDetails),
+        shape = RoundedCornerShape(19.dp),
+        color = Color(0xB9141B2D),
+        border = BorderStroke(
+            if (selected) 2.dp else 1.dp,
+            if (selected) MaterialTheme.colorScheme.primary
+            else MaterialTheme.colorScheme.outline.copy(alpha = 0.38f),
+        ),
+        tonalElevation = if (selected) 5.dp else 1.dp,
+        shadowElevation = if (selected) 8.dp else 3.dp,
+    ) {
+        Column(Modifier.padding(7.dp)) {
+            GameCover(
+                game,
+                Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(coverAspectRatio())
+                    .coverFrame(selected, 2.dp, MaterialTheme.colorScheme.primary, memcard = showsMemcardCover(game)),
+            )
+            Spacer(Modifier.height(7.dp))
+            Text(
+                game.displayTitle(EnglishTitles.enabled.value),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 2,
+                minLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 3.dp),
+            )
+            Spacer(Modifier.height(5.dp))
+            GameMetadata(game)
+        }
+    }""",
+    "redesign game tiles as premium CLAYKO cards",
+)
+
+patch(
+    "navigation/AppNavigation.kt",
+    """import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize""",
+    """import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp""",
+    "add Compose primitives for CLAYKO navigation",
+)
+
+patch(
+    "navigation/AppNavigation.kt",
+    """        NavigationDrawer(
+            visible = drawerOpen,
+            selected = route,
+            onDismiss = { UiNavigator.drawerOpen.value = false },
+            onNavigate = UiNavigator::navigate,
+        )
+    }
+}""",
+    """        NavigationDrawer(
+            visible = drawerOpen,
+            selected = route,
+            onDismiss = { UiNavigator.drawerOpen.value = false },
+            onNavigate = UiNavigator::navigate,
+        )
+
+        ClaykoBottomBar(
+            route = route,
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
+    }
+}
+
+@Composable
+private fun ClaykoBottomBar(route: AppRoute, modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        shape = RoundedCornerShape(25.dp),
+        color = Color(0xF0101728),
+        border = BorderStroke(1.dp, Color(0xFF65B8FF).copy(alpha = 0.25f)),
+        shadowElevation = 14.dp,
+        tonalElevation = 4.dp,
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 7.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ClaykoNavItem("الألعاب", "▣", route == AppRoute.Home, Modifier.weight(1f)) {
+                UiNavigator.home()
+            }
+            ClaykoNavItem("BIOS", "◉", route is AppRoute.BiosManager, Modifier.weight(1f)) {
+                UiNavigator.navigate(AppRoute.BiosManager())
+            }
+            ClaykoNavItem("التحكم", "⌘", route == AppRoute.ControllerManager, Modifier.weight(1f)) {
+                UiNavigator.navigate(AppRoute.ControllerManager)
+            }
+            ClaykoNavItem("الإعدادات", "⚙", route is AppRoute.Settings, Modifier.weight(1f)) {
+                UiNavigator.navigate(AppRoute.Settings())
+            }
+        }
+    }
+}
+
+@Composable
+private fun ClaykoNavItem(
+    label: String,
+    glyph: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    Column(
+        modifier
+            .clip(RoundedCornerShape(17.dp))
+            .clickable(onClick = onClick)
+            .background(if (selected) Color(0xFF702044).copy(alpha = 0.72f) else Color.Transparent)
+            .padding(vertical = 7.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            glyph,
+            color = if (selected) Color(0xFFFF73B5) else Color(0xFF9BB5D5),
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            label,
+            color = if (selected) Color.White else Color(0xFFB4C0D2),
+            fontSize = 10.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+        )
+    }
+}""",
+    "install CLAYKO four-destination floating navigation",
+)
+
+print("CLAYKO full frontend redesign patch applied successfully.")
+
