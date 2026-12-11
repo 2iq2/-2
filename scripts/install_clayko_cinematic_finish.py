@@ -151,8 +151,8 @@ print("Removed visible Discord/GitHub/website rows; kept in-app news and About."
 about_path = JAVA / "ui/about/AboutScreen.kt"
 about = about_path.read_text(encoding="utf-8")
 pattern = re.compile(
-    r'            if \(compact\) \{\n                ProjectCard\(\n                    title = str\("about\.repository\.title"\).*?'
-    r'            \}\n            // The GPL asks for ARMSX2\'s own license',
+    r'\s*if\s*\(compact\)\s*\{\s*ProjectCard\(\s*title\s*=\s*str\("about\.repository\.title"\).*?'
+    r'// The GPL asks for ARMSX2\'s own license',
     re.S,
 )
 replacement = """            Text(
