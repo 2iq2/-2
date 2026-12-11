@@ -154,3 +154,59 @@ patch(
 )
 
 print("CLAYKO UI patch applied successfully.")
+
+# CLAYKO STATION midnight pink/blue identity.
+# The default dark-blue theme keeps its deep navy surfaces, with pink as the primary
+# brand accent and electric blue as the secondary highlight.
+patch(
+    "ui/theme/Theme.kt",
+    """private val NightScheme = darkColorScheme(
+    primary = ArmsBlueBright,
+    onPrimary = Color(0xFF07101F),
+    primaryContainer = Color(0xFF183B73),
+    onPrimaryContainer = Color(0xFFD9E7FF),
+    secondary = ArmsCyan,
+    onSecondary = Color(0xFF001F25),
+    secondaryContainer = Color(0xFF123944),
+    onSecondaryContainer = Color(0xFFB9F3FF),
+    tertiary = ArmsViolet,""",
+    """private val NightScheme = darkColorScheme(
+    primary = Color(0xFFFF4FA3),
+    onPrimary = Color(0xFF210817),
+    primaryContainer = Color(0xFF70234F),
+    onPrimaryContainer = Color(0xFFFFD8EA),
+    secondary = Color(0xFF65B8FF),
+    onSecondary = Color(0xFF06182B),
+    secondaryContainer = Color(0xFF173D68),
+    onSecondaryContainer = Color(0xFFD6EBFF),
+    tertiary = Color(0xFFFF78BD),""",
+    "midnight pink and blue default theme",
+)
+
+patch(
+    "ui/theme/Theme.kt",
+    """private val PinkScheme = tintedDark(
+    accent = Color(0xFFFFA6D2), accentContainer = Color(0xFF63284A), onAccentContainer = Color(0xFFFFD9E9),
+    background = Color(0xFF1A0F16), surface = Color(0xFF22141D), surfaceRaised = Color(0xFF301C29),
+    outline = Color(0xFF4E3241),
+)""",
+    """private val PinkScheme = tintedDark(
+    accent = Color(0xFFFF4F9F), accentContainer = Color(0xFF702044), onAccentContainer = Color(0xFFFFD8E9),
+    background = Color(0xFF0B1020), surface = Color(0xFF121A2B), surfaceRaised = Color(0xFF1C2940),
+    outline = Color(0xFF49324F),
+).copy(
+    secondary = Color(0xFF65B8FF),
+    onSecondary = Color(0xFF06182B),
+    secondaryContainer = Color(0xFF173D68),
+    onSecondaryContainer = Color(0xFFD6EBFF),
+    tertiary = Color(0xFFFF8AC5),
+)""",
+    "deep pink theme with midnight-blue surfaces",
+)
+
+patch(
+    "ui/Colors.kt",
+    """    val pasx2_blue = Color(0xFF4C8DFF)""",
+    """    val pasx2_blue = Color(0xFFFF4FA3)""",
+    "legacy accent mapped to CLAYKO pink",
+)
