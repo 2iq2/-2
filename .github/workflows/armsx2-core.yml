@@ -11,6 +11,7 @@ on:
       - "scripts/fix_gradle_toolchain_plugin.py"
       - "scripts/install_clayko_launcher_icon.py"
       - "scripts/install_clayko_splash.py"
+      - "scripts/install_clayko_drawer.py"
 
 permissions:
   contents: read
@@ -88,6 +89,9 @@ jobs:
 
       - name: Install CLAYKO cinematic splash and original audio
         run: python3 scripts/install_clayko_splash.py
+
+      - name: Install CLAYKO RTL glass navigation drawer
+        run: python3 scripts/install_clayko_drawer.py
 
       - name: Build ARM64 emulator APK with CLAYKO package identity
         working-directory: upstream/ARMSX2/platforms/android
