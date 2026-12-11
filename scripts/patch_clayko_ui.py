@@ -406,7 +406,7 @@ patch(
 )
 
 patch(
-    "res/layout/activity_boot_splash.xml",
+    "../../../res/layout/activity_boot_splash.xml",
     """    <VideoView
         android:id="@+id/boot_splash_video"
         android:layout_width="match_parent"
