@@ -7,7 +7,7 @@ on:
       - ".github/workflows/armsx2-core.yml"
       - "docs/CORE-INTEGRATION.md"
       - "scripts/patch_clayko_ui.py"
-      - "scripts/fix_gradle_toolchain_plugin.py"
+      - "scripts/fix_gradle_toolchain_plugin.py"\n      - "scripts/install_clayko_launcher_icon.py"
 
 permissions:
   contents: read
@@ -62,7 +62,7 @@ jobs:
         run: |
           python3 scripts/patch_clayko_ui.py
 
-      - name: Build ARM64 emulator APK with CLAYKO package identity
+      - name: Install premium CLAYKO launcher icon\n        run: |\n          python3 scripts/install_clayko_launcher_icon.py\n\n      - name: Build ARM64 emulator APK with CLAYKO package identity
         working-directory: upstream/ARMSX2/platforms/android
         run: |
           chmod +x ./gradlew
