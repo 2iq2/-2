@@ -1,0 +1,64 @@
+name: CLAYKO STATION - ARMSX2 core build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/armsx2-core.yml"
+      - "docs/CORE-INTEGRATION.md"
+
+permissions:
+  contents: read
+
+jobs:
+  build-armsx2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout CLAYKO STATION project
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned ARMSX2 upstream
+        uses: actions/checkout@v4
+        with:
+          repository: ARMSX2/ARMSX2
+          ref: nightly-20261210
+          path: upstream/ARMSX2
+          submodules: recursive
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install pinned Android toolchains
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0" "ndk;29.0.14206865" "cmake;3.31.6"
+
+      - name: Build ARM64 emulator APK with CLAYKO package identity
+        working-directory: upstream/ARMSX2/platforms/android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace :app:assembleGithubDebug \
+            -Parmsx2.applicationId=com.clayko.station.emulator \
+            "-Parmsx2.appLabel=CLAYKO STATION"
+
+      - name: Verify APK exists and inspect package
+        run: |
+          APK="upstream/ARMSX2/platforms/android/app/build/outputs/apk/github/debug/app-github-debug.apk"
+          test -s "$APK"
+          ls -lh "$APK"
+          sha256sum "$APK"
+
+      - name: Upload CLAYKO STATION emulator APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CLAYKO-STATION-ARMSX2-ARM64
+          path: upstream/ARMSX2/platforms/android/app/build/outputs/apk/github/debug/app-github-debug.apk
+          if-no-files-found: error
+          retention-days: 14
