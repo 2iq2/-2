@@ -88,6 +88,8 @@ fallback = """
         android:strokeLineCap="round"/>
 </vector>
 """
+write("mipmap-anydpi/ic_launcher.xml", fallback)
+write("mipmap-anydpi/ic_launcher_round.xml", fallback)
 write("mipmap-nodpi/ic_launcher.xml", fallback)
 write("mipmap-nodpi/ic_launcher_round.xml", fallback)
 
