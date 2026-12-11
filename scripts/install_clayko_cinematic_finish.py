@@ -36,16 +36,14 @@ boot = replace_once(
             brand.animate().alpha(1f).translationY(0f).setStartDelay(180L).setDuration(900L).start()
         }
         findViewById<View>(R.id.clayko_brand_mark)?.let { mark ->
-            android.animation.ObjectAnimator.ofFloat(mark, View.SCALE_X, 1f, 1.045f, 1f).apply {
-                duration = 2400L
-                repeatCount = android.animation.ValueAnimator.INFINITE
-                start()
-            }
-            android.animation.ObjectAnimator.ofFloat(mark, View.SCALE_Y, 1f, 1.045f, 1f).apply {
-                duration = 2400L
-                repeatCount = android.animation.ValueAnimator.INFINITE
-                start()
-            }
+            mark.animate()
+                .scaleX(1.04f)
+                .scaleY(1.04f)
+                .setDuration(1100L)
+                .withEndAction {
+                    mark.animate().scaleX(1f).scaleY(1f).setDuration(1100L).start()
+                }
+                .start()
         }
 """,
     "restore original boot playback and add animated CLAYKO overlay",
