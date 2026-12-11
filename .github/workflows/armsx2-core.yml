@@ -7,6 +7,7 @@ on:
       - ".github/workflows/armsx2-core.yml"
       - "docs/CORE-INTEGRATION.md"
       - "scripts/patch_clayko_ui.py"
+      - "scripts/fix_gradle_toolchain_plugin.py"
 
 permissions:
   contents: read
@@ -35,6 +36,10 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+
+      - name: Remove optional Foojay resolver (JDK 17 is provisioned by CI)
+        run: |
+          python3 scripts/fix_gradle_toolchain_plugin.py
 
       - name: Install pinned Android toolchains
         run: |
