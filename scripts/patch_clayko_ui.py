@@ -210,3 +210,29 @@ patch(
     """    val pasx2_blue = Color(0xFFFF4FA3)""",
     "legacy accent mapped to CLAYKO pink",
 )
+
+
+// CLAYKO STATION home-library animation: replace the stock blue XMB wave with a
+// restrained deep-pink gradient and a soft rose ribbon. Geometry, timing and input stay intact.
+patch(
+    "ui/home/XmbGlView.kt",
+    """        private val BG_TOP = floatArrayOf(0.02f, 0.07f, 0.20f)
+        private val BG_BOT = floatArrayOf(0.18f, 0.46f, 0.96f)""",
+    """        private val BG_TOP = floatArrayOf(0.12f, 0.015f, 0.065f)
+        private val BG_BOT = floatArrayOf(0.88f, 0.12f, 0.43f)""",
+    "premium CLAYKO pink animated home background",
+)
+
+patch(
+    "ui/home/XmbGlView.kt",
+    """   oColor = vec4(vec3(1.0), F * opacity * brightness);""",
+    """   oColor = vec4(vec3(1.0, 0.48, 0.70), F * opacity * brightness);""",
+    "soft rose XMB animated ribbon",
+)
+
+patch(
+    "ui/theme/Theme.kt",
+    """    const val DefaultDisplayColor: Int = 0xFF2E75F5.toInt()""",
+    """    const val DefaultDisplayColor: Int = 0xFFE83E8C.toInt()""",
+    "pink default library background color",
+)
