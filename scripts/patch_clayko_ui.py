@@ -225,7 +225,7 @@ patch(
 
 patch(
     "ui/home/XmbGlView.kt",
-    """   oColor = vec4(vec3(1.0), F * opacity * brightness);""",
+    """  oColor = vec4(vec3(1.0), F * opacity * brightness);""",
     """   oColor = vec4(vec3(1.0, 0.48, 0.70), F * opacity * brightness);""",
     "soft rose XMB animated ribbon",
 )
