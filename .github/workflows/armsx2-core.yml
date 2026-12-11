@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/armsx2-core.yml"
       - "docs/CORE-INTEGRATION.md"
+      - "scripts/patch_clayko_ui.py"
 
 permissions:
   contents: read
@@ -51,6 +52,10 @@ jobs:
         working-directory: upstream/ARMSX2/platforms/android
         run: |
           python3 app/src/main/cpp/3rdparty/shaderc/utils/git-sync-deps
+
+      - name: Apply CLAYKO interface refinements
+        run: |
+          python3 scripts/patch_clayko_ui.py
 
       - name: Build ARM64 emulator APK with CLAYKO package identity
         working-directory: upstream/ARMSX2/platforms/android
