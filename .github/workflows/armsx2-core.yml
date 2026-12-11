@@ -61,6 +61,13 @@ jobs:
               raise SystemExit("Could not safely align Android SDK levels")
           p.write_text(s2)
           print("Configured compileSdk=36 and targetSdk=36; minSdk remains unchanged.")
+          catalog = Path("gradle/libs.versions.toml")
+          v = catalog.read_text()
+          v2 = v.replace('coreKtx = "1.19.0"', 'coreKtx = "1.17.0"').replace('lifecycle = "2.11.0"', 'lifecycle = "2.9.4"')
+          if v2 == v or 'coreKtx = "1.19.0"' in v2 or 'lifecycle = "2.11.0"' in v2:
+              raise SystemExit("Could not safely pin AndroidX libraries for API 36")
+          catalog.write_text(v2)
+          print("Pinned AndroidX Core 1.17.0 and Lifecycle 2.9.4 for API 36 compatibility.")
           PY
 
       - name: Install Rust Android target
