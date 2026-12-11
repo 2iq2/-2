@@ -155,14 +155,7 @@ pattern = re.compile(
     r'// The GPL asks for ARMSX2\'s own license',
     re.S,
 )
-replacement = """            Text(
-                "صُنع بحب بواسطة CLAYKO",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-            )
-            // The GPL asks for ARMSX2's own license"""
+replacement = """                        // The GPL asks for ARMSX2's own license"""
 about, n = pattern.subn(replacement, about, count=1)
 if n != 1:
     raise SystemExit(f"About screen cleanup: expected one project-card block, found {n}")
