@@ -455,7 +455,14 @@ patch(
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
-                                    ArmsLogo(iconSize = 43.dp)
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("C", color = Color(0xFFFF73B5), fontSize = 36.sp, fontWeight = FontWeight.Black)
+                                        Spacer(Modifier.width(8.dp))
+                                        Column {
+                                            Text("CLAYKO", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Black, letterSpacing = 1.8.sp)
+                                            Text("STATION", color = Color(0xFF65B8FF), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.2.sp)
+                                        }
+                                    }
                                     Spacer(Modifier.height(13.dp))
                                     Text(
                                         "YOUR PLAYSTATION LIBRARY",
