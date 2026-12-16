@@ -46,7 +46,7 @@ check("GPL/legal panel retained", "about.license.title" in about and "showLicens
 check("third-party music attribution retained", "app.credits.music" in about and "app.credits.museumMusic" in about and "app.credits.texturesMusic" in about)
 check("CLAYKO creator credit present", "صُنع بحب بواسطة CLAYKO" in about and "صُنع بحب بواسطة CLAYKO" in layout)
 gift_layout = (UP / "res/layout/activity_boot_splash.xml").read_text(encoding="utf-8")
-updater = (UP / "src/github/java/com/armsx2/update/UpdaterEntry.kt").read_text(encoding="utf-8")
+updater = (ROOT / "upstream/ARMSX2/platforms/android/app/src/github/java/com/armsx2/update/UpdaterEntry.kt").read_text(encoding="utf-8")
 check("ten-second dedication is installed", "GIFT_INTRO_MS = 10_000L" in boot and "HARD_TIMEOUT_MS = 10_000L" in boot)
 check("Mohamed Ali to Hussein dedication is present", "MOHAMED ALI" in gift_layout and "TO MY DEAR HUSSEIN" in gift_layout and "clayko_gift_overlay" in boot)
 check("in-app and automatic update checks are disabled", "fun UpdaterEntry() = Unit" in updater and "fun AutoUpdateGate() = Unit" in updater)
